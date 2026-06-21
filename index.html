@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seas Config</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+</head>
+<body>
+  <div class="topbar">
+    <span class="filename">mod.lua</span>
+    <button class="copy-btn" onclick="copyCode()">Copy</button>
+  </div>
+  <pre><code class="language-lua" id="lua-code"></code></pre>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="code.js"></script>
+  <script>
+    document.getElementById("lua-code").textContent = LUA_CODE;
+    hljs.highlightAll();
+
+    function copyCode() {
+      navigator.clipboard.writeText(LUA_CODE).then(() => {
+        const btn = document.querySelector(".copy-btn");
+        btn.textContent = "Copied ✓";
+        setTimeout(() => btn.textContent = "Copy", 2000);
+      });
+    }
+  </script>
+</body>
+</html>
